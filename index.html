@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالمنا الصغير ♥</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1a0813 0%, #2c0e1e 50%, #12030d 100%);
+            color: #fff3f5;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fancy-title {
+            font-family: 'Reem Kufi', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a0813;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #db2777;
+            border-radius: 10px;
+        }
+        /* Heart beating animation */
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.12); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+        .animate-beat {
+            animation: heartBeat 1.4s infinite;
+        }
+        /* Heart particles in background */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 8s linear infinite;
+            color: rgba(219, 39, 119, 0.4);
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        /* Glassmorphism style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Gift open effect */
+        .gift-lid-anim {
+            transform-origin: bottom right;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .gift-box:hover .gift-lid-anim {
+            transform: translateY(-15px) rotate(-10deg);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen pb-24 selection:bg-pink-500 selection:text-white">
+
+    <!-- Background Music (Audio Element) -->
+    <!-- يمكنك استبدال الرابط أدناه بأي ملف موسيقى تفضله -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.image2url.com/r2/default/audio/1781342875599-a7ef1d99-1851-49f9-8bac-7253e941c1f9.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating hearts container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- 1. INTRO / GIFT SCREEN -->
+    <div id="intro-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[#1c0716] via-[#2d0a21] to-[#12030e] transition-all duration-1000">
+        <div class="text-center max-w-md w-full flex flex-col items-center">
+            
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-sm font-bold mb-6 animate-pulse">
+                <i class="fa-solid fa-star"></i>
+                <span>هدية معبأة بمشاعر خاصة جداً</span>
+            </div>
+
+            <h1 class="fancy-title text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-rose-300 mb-2">لكتكونني</h1>
+            <p class="text-slate-300 text-sm leading-relaxed mb-10 max-w-xs">
+                افتحي الهدية واكتشفي حكايتنا التي دُونت بتفاصيلها داخل هذا التطبيق الصغير المصنوع لكِ وحدكِ.
+            </p>
+
+            <!-- Interactive Gift Box Box -->
+            <button onclick="openGift()" class="gift-box group relative flex flex-col items-center focus:outline-none transition-transform active:scale-95 mb-12">
+                <!-- Sparkles surrounding the gift -->
+                <div class="absolute -top-10 left-1/2 -translate-x-1/2 flex gap-12 w-48 justify-between opacity-80 group-hover:scale-110 transition-transform duration-500">
+                    <i class="fa-solid fa-sparkles text-yellow-300 text-xl animate-bounce"></i>
+                    <i class="fa-solid fa-heart text-pink-500 text-xl animate-pulse"></i>
+                    <i class="fa-solid fa-sparkles text-rose-300 text-lg animate-bounce" style="animation-delay: 0.3s"></i>
+                </div>
+
+                <div class="relative w-40 h-40">
+                    <!-- Ribbon Bow -->
+                    <svg class="absolute -top-4 left-1/2 -translate-x-1/2 w-16 h-12 z-20 text-rose-500 drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 9c-1.2-1.8-3.3-3-5.5-3-2.5 0-4.5 2-4.5 4.5S4 15 6.5 15c2.2 0 4.3-1.2 5.5-3 1.2 1.8 3.3 3 5.5 3 2.5 0 4.5-2 4.5-4.5S20 6 17.5 6c-2.2 0-4.3 1.2-5.5 3z"/>
+                    </svg>
+                    
+                    <!-- Gift Lid -->
+                    <div class="gift-lid-anim absolute top-5 left-0 w-full h-8 bg-rose-500 rounded-t-lg shadow-lg z-10 border-b-2 border-rose-600 flex items-center justify-center">
+                        <!-- Horizontal Ribbon -->
+                        <div class="w-6 h-full bg-yellow-400"></div>
+                    </div>
+
+                    <!-- Gift Box Body -->
+                    <div class="absolute bottom-5 left-2 w-36 h-24 bg-gradient-to-b from-pink-500 to-pink-600 rounded-b-lg shadow-2xl flex justify-center overflow-hidden border-t-4 border-pink-400">
+                        <!-- Horizontal Ribbon Body -->
+                        <div class="w-6 h-full bg-yellow-400 shadow-inner"></div>
+                    </div>
+                </div>
+
+                <span class="absolute -bottom-2 text-pink-300 font-semibold group-hover:text-pink-200 transition-colors">اضغطي هنا لفتح الهدية 🎁</span>
+            </button>
+
+            <button onclick="openGift()" class="px-8 py-3.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold rounded-full shadow-lg shadow-pink-500/20 flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95">
+                <i class="fa-solid fa-gift"></i>
+                <span>افتحى الهديه يانور عينى</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER (Hidden Initially) -->
+    <div id="main-app" class="hidden opacity-0 transition-opacity duration-1000 max-w-md mx-auto px-4 pt-6 pb-28 relative z-10">
+        
+        <!-- HEADER -->
+        <header class="flex items-center justify-between mb-8 pb-4 border-b border-pink-900/20">
+            <div>
+                <h2 class="fancy-title text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-rose-300">ندوشتى </h2>
+                <p class="text-xs text-pink-300/70 tracking-wide font-medium">الى عالمك الصغير والجميل♥</p>
+            </div>
+            
+            <!-- Music Control Button -->
+            <button onclick="toggleMusic()" id="music-btn" class="w-12 h-12 rounded-full glass-card flex items-center justify-center border border-pink-500/30 text-pink-400 focus:outline-none shadow-lg shadow-pink-500/10 active:scale-90 transition-transform">
+                <i id="music-icon" class="fa-solid fa-heart animate-beat text-lg"></i>
+            </button>
+        </header>
+
+        <!-- 2. SCREEN SENSITIVE CONTAINERS -->
+        
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <div id="page-home" class="app-page space-y-6">
+            
+            <!-- Welcome Hero Card -->
+            <div class="glass-card rounded-3xl p-6 relative overflow-hidden shadow-2xl">
+                <!-- Decorative Glow -->
+                <div class="absolute -right-10 -top-10 w-32 h-32 bg-pink-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center gap-2 text-rose-400 font-bold text-sm mb-3">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>ملكة قلبي وحياتي</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2 leading-snug">كل لحظة معاكي ليها مكان خاص هنا</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                        دي مش مجرد صفحة وخلاص.. دي هدية صغنتوتة ودافية فيها عهودنا، رسايل قلبي، صورنا اللي بتفرحني، وعداد حبنا بالثانية.مش فاكر بصراحه اول يوم اتقابلنا فيه بس كان لازم اسجل التاريخ ده لانك حطفتى قلبى فيه
+                    </p>
+                    
+                    <!-- Quick Info Pills -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/5 flex flex-col">
+                            <span class="text-[10px] text-pink-400 font-bold mb-1">تاريخ البداية</span>
+                            <span class="text-xs text-white font-medium">20 سبتمبر 2025</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/5 flex flex-col">
+                            <span class="text-[10px] text-pink-400 font-bold mb-1"> اغنيتى الجميله ليكى</span>
+                            <span class="text-xs text-white font-medium truncate">انتى الاحباب  - عبد الرحمن رشدى </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Love Counter Card -->
+            <div class="glass-card rounded-3xl p-6 shadow-xl relative overflow-hidden border border-rose-500/20">
+                <div class="text-center mb-4">
+                    <span class="text-xs text-pink-400 font-bold tracking-widest uppercase">عداد الحب</span>
+                    <h4 class="text-lg font-extrabold text-white mt-1">منذ أن بدأت قصتنا الساحرة</h4>
+                </div>
+
+                <!-- Live Counter Grid -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="p-3 rounded-2xl bg-gradient-to-b from-pink-500/10 to-pink-500/5 border border-pink-500/20 text-center shadow-inner">
+                        <span id="years-count" class="block text-2xl font-black text-pink-400">0</span>
+                        <span class="text-[10px] text-slate-300 font-semibold">سنة</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gradient-to-b from-pink-500/10 to-pink-500/5 border border-pink-500/20 text-center shadow-inner">
+                        <span id="months-count" class="block text-2xl font-black text-pink-400">0</span>
+                        <span class="text-[10px] text-slate-300 font-semibold">شهر</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gradient-to-b from-pink-500/10 to-pink-500/5 border border-pink-500/20 text-center shadow-inner">
+                        <span id="days-count" class="block text-2xl font-black text-pink-400">0</span>
+                        <span class="text-[10px] text-slate-300 font-semibold">يوم</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-3 mt-3">
+                    <div class="p-3 rounded-2xl bg-gradient-to-b from-pink-500/5 to-pink-500/0 border border-white/5 text-center">
+                        <span id="hours-count" class="block text-xl font-bold text-rose-300">0</span>
+                        <span class="text-[10px] text-slate-400">ساعة</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gradient-to-b from-pink-500/5 to-pink-500/0 border border-white/5 text-center">
+                        <span id="minutes-count" class="block text-xl font-bold text-rose-300">0</span>
+                        <span class="text-[10px] text-slate-400">دقيقة</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gradient-to-b from-pink-500/5 to-pink-500/0 border border-pink-500/20 text-center relative overflow-hidden">
+                        <span id="seconds-count" class="block text-xl font-bold text-pink-400 animate-pulse">0</span>
+                        <span class="text-[10px] text-slate-400">ثانية</span>
+                    </div>
+                </div>
+
+                <!-- Footer note in counter -->
+                <div class="mt-4 pt-3 border-t border-pink-900/10 text-center">
+                    <p class="text-[11px] text-slate-400">
+                        كل ثانية بتعدي وإنتِ معايا بتبقى عمر كامل وجديد ليا ♥
+                    </p>
+                </div>
+            </div>
+
+            <!-- Special Audio Widget -->
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between border border-pink-500/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400">
+                        <i class="fa-solid fa-music animate-bounce"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold text-pink-300">أغنيتي لكي</span>
+                        <span class="block text-xs text-slate-400">اضغطي على القلب بالأعلى للاستماع</span>
+                    </div>
+                </div>
+                <div class="flex gap-1.5">
+                    <span class="w-1 h-3 bg-pink-500 rounded-full animate-pulse" style="animation-duration: 0.6s"></span>
+                    <span class="w-1 h-5 bg-pink-500 rounded-full animate-pulse" style="animation-duration: 0.8s"></span>
+                    <span class="w-1 h-4 bg-pink-500 rounded-full animate-pulse" style="animation-duration: 0.4s"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== PAGE 2: PROMISES ==================== -->
+        <div id="page-promises" class="app-page hidden space-y-4">
+            <div class="text-center mb-6">
+                <span class="text-pink-400 text-xs font-bold uppercase tracking-widest">إليكِ عهودي</span>
+                <h3 class="text-xl font-extrabold text-white mt-1">وعودي ليكي طول العمر</h3>
+                <p class="text-xs text-slate-400 mt-1">مش مجرد كلام وخلاص.. دي عهود اتكتبت بدم قلبي</p>
+            </div>
+
+            <!-- Promise Card 1 -->
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-pink-500 transition-all hover:translate-x-1 duration-300">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400 shrink-0">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-md mb-1">هفضل دايما معاكى فكل الاوقات وهتكونى دايما اجمل من رأت عينى </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            في الفرح، في الحزن، وفي أوقات ضعفك وقوتك.. هكون دايماً الكتف اللي يسندك واليد اللي تطمنك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promise Card 2 -->
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-rose-400 transition-all hover:translate-x-1 duration-300">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-rose-400/10 flex items-center justify-center text-rose-400 shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-md mb-1">هكون أمانكِ ودنيتك</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            ضحكتك وفرحتك عندى بالدنيا وما فيها، وصحتك وراحتك هي أهم أولوياتي في الكون ده كله.فانخلى بالنا من صحتنا هاا وبطلى كسل وروحى للدكتور عشان ماتجننش عليكى
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promise Card 3 -->
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-pink-500 transition-all hover:translate-x-1 duration-300">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400 shrink-0">
+                        <i class="fa-solid fa-infinity"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-md mb-1">حب ملوش نهاية</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            كل يوم بيعدي علينا هيكبر حبي ليكي أكتر من اليوم اللي قبله، ومكانتك في قلبي هتزيد وتثبت للأبد.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promise Card 4 -->
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-rose-400 transition-all hover:translate-x-1 duration-300">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-rose-400/10 flex items-center justify-center text-rose-400 shrink-0">
+                        <i class="fa-solid fa-face-smile-wink"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-md mb-1">ضحكتك الجميله اللى بتخطف قلبى  </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            حتى في أسوأ أيامك هحاول بكل طريقتي أنزل الضحكة على وشك الجميل، حتى ولو بنكتة بايخة!عشان ضجكتك بتهون عليا كل حاجه
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 3: MESSAGES ==================== -->
+        <div id="page-messages" class="app-page hidden space-y-4">
+            <div class="text-center mb-6">
+                <span class="text-pink-400 text-xs font-bold uppercase tracking-widest">رسايل صغيرة</span>
+                <h3 class="text-xl font-extrabold text-white mt-1">كروت الحب السرية</h3>
+                <p class="text-xs text-slate-400 mt-1">اضغطي على أي كارت عشان تشوفي الرسالة المستخبية جواه ♥</p>
+            </div>
+
+            <!-- Clickable Cards -->
+            <div class="space-y-3">
+                
+                <!-- Card 1 -->
+                <div onclick="revealCard(this)" class="glass-card rounded-2xl p-5 cursor-pointer border border-white/5 relative overflow-hidden transition-all duration-500 hover:border-pink-500/30">
+                    <div class="flex items-center justify-between card-header">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+                            <span class="text-sm font-bold text-slate-200">الرسالة الأولى</span>
+                        </div>
+                        <span class="text-xs text-pink-400 font-bold px-2 py-1 rounded-lg bg-pink-500/10 reveal-status">دوسى هنا </span>
+                    </div>
+                    <div class="hidden-content max-h-0 opacity-0 overflow-hidden transition-all duration-700 ease-in-out mt-0">
+                        <p class="text-sm text-pink-200 border-t border-pink-900/20 pt-3 mt-3 leading-relaxed">
+                           اسف ليكى وحقك عليا على كل حاجه عملتها زعلتك منى صدقينى مابيبقاش قصدى ازعلك فيه حد يقدر يزعل روحه ♥
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div onclick="revealCard(this)" class="glass-card rounded-2xl p-5 cursor-pointer border border-white/5 relative overflow-hidden transition-all duration-500 hover:border-pink-500/30">
+                    <div class="flex items-center justify-between card-header">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-star"></i>
+                            </span>
+                            <span class="text-sm font-bold text-slate-200">الرسالة الثانية</span>
+                        </div>
+                        <span class="text-xs text-pink-400 font-bold px-2 py-1 rounded-lg bg-pink-500/10 reveal-status">بقولك دوسي هنا </span>
+                    </div>
+                    <div class="hidden-content max-h-0 opacity-0 overflow-hidden transition-all duration-700 ease-in-out mt-0">
+                        <p class="text-sm text-pink-200 border-t border-pink-900/20 pt-3 mt-3 leading-relaxed">
+                           خليكى دايما قويه ودايما راسك مرفوعه لفوق ومتخليش اى حاجه تزعلك ابدا عشان انا بحب اشوفك مبسوطه دايما.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div onclick="revealCard(this)" class="glass-card rounded-2xl p-5 cursor-pointer border border-white/5 relative overflow-hidden transition-all duration-500 hover:border-pink-500/30">
+                    <div class="flex items-center justify-between card-header">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-crown"></i>
+                            </span>
+                            <span class="text-sm font-bold text-slate-200">الرسالة الثالثة</span>
+                        </div>
+                        <span class="text-xs text-pink-400 font-bold px-2 py-1 rounded-lg bg-pink-500/10 reveal-status">متعصبنييش دوسى </span>
+                    </div>
+                    <div class="hidden-content max-h-0 opacity-0 overflow-hidden transition-all duration-700 ease-in-out mt-0">
+                        <p class="text-sm text-pink-200 border-t border-pink-900/20 pt-3 mt-3 leading-relaxed">
+                            ملكة قلبي وحكايتي للأبد.. هفضل أحبك لآخر نفس في عمري يا حبيبه قلبى الاحلى من القمر ونجومه .
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div onclick="revealCard(this)" class="glass-card rounded-2xl p-5 cursor-pointer border border-white/5 relative overflow-hidden transition-all duration-500 hover:border-pink-500/30">
+                    <div class="flex items-center justify-between card-header">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-bolt"></i>
+                            </span>
+                            <span class="text-sm font-bold text-slate-200">الرسالة الرابعة</span>
+                        </div>
+                        <span class="text-xs text-pink-400 font-bold px-2 py-1 rounded-lg bg-pink-500/10 reveal-status">خلاص هديت دوسى بقا </span>
+                    </div>
+                    <div class="hidden-content max-h-0 opacity-0 overflow-hidden transition-all duration-700 ease-in-out mt-0">
+                        <p class="text-sm text-pink-200 border-t border-pink-900/20 pt-3 mt-3 leading-relaxed">
+                           فكك بقا شويه من الوش الخشب اللى عاملاهوللى ده وفكى معايا شويه كده بقا يابنوته... ربنا يديمك اجمل واحلى نعمه فى حياتى.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 4: GALLERY ==================== -->
+        <div id="page-gallery" class="app-page hidden space-y-6">
+            <div class="text-center">
+                <span class="text-pink-400 text-xs font-bold uppercase tracking-widest">أجمل اللحظات</span>
+                <h3 class="text-xl font-extrabold text-white mt-1">معرض ذكرياتنا الحلوة</h3>
+                <p class="text-xs text-slate-400 mt-1">كل صورة ليها قصة وإحساس بيفضل عايش في قلبي</p>
+            </div>
+
+            <!-- Photo Cards list -->
+            <div class="space-y-6">
+                
+                <!-- Photo 1 -->
+                <div class="glass-card rounded-3xl p-3 overflow-hidden shadow-lg border border-white/5">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] mb-3 bg-neutral-900">
+                        <img src="https://i.postimg.cc/GmFXvJ22/IMG-20260614-095739.jpg" alt="أحلى صدقة" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#12030d] via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 right-3 text-[10px] font-bold tracking-wider px-2 py-1 bg-pink-500 text-white rounded-full">الا عيوونك انت </span>
+                    </div>
+                    <div class="p-2">
+                        <h4 class="font-bold text-sm text-white">وانى لاعجب من جمال عينيكى    ♥</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">عيناكى بحر تاهت به سفنى وتزعزعت به نبضات قلبى وانفاسى انا اللذى لا يهزنى برق ولا رعد اعينين متلألئه تهوم ثباتى .</p>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="glass-card rounded-3xl p-3 overflow-hidden shadow-lg border border-white/5">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] mb-3 bg-neutral-900">
+                        <img src="https://i.postimg.cc/tTzvyRhB/lqtt-alshasht-2026-06-14-085455.png" alt="ضحكتك" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#12030d] via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 right-3 text-[10px] font-bold tracking-wider px-2 py-1 bg-pink-500 text-white rounded-full">سعادة قلبي</span>
+                    </div>
+                    <div class="p-2">
+                        <h4 class="font-bold text-sm text-white">ضحكتك اللى كل مره بنبهر بيها ✨</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">صوت ضحكتك وشكلك التحفه لما بتضحكى وعينك بتقفل مع الضحكه بيخلونى طااير من على الارض.</p>
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="glass-card rounded-3xl p-3 overflow-hidden shadow-lg border border-white/5">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] mb-3 bg-neutral-900">
+                        <img src="https://i.postimg.cc/FHgLTfmZ/IMG-20260328-012508.jpg" alt="عالمي الخاص" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#12030d] via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 right-3 text-[10px] font-bold tracking-wider px-2 py-1 bg-pink-500 text-white rounded-full">أغلى ما أملك</span>
+                    </div>
+                    <div class="p-2">
+                        <h4 class="font-bold text-sm text-white">عالمي الخاص والمليان بيكي 💍</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">بحبك بكل تفاصيلك وبموت فيكي يا كل دنيتي وحياتي الجاية.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 5: LETTER ==================== -->
+        <div id="page-letter" class="app-page hidden space-y-6">
+            <div class="text-center">
+                <span class="text-pink-400 text-xs font-bold uppercase tracking-widest">رسالة من أعماق قلبي</span>
+                <h3 class="text-xl font-extrabold text-white mt-1">رسالة حب أبدية</h3>
+            </div>
+
+            <!-- Letter Body -->
+            <div class="glass-card rounded-3xl p-6 relative overflow-hidden border border-pink-500/20 shadow-2xl">
+                <!-- Watermark Heart in background -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none select-none">
+                    <i class="fa-solid fa-heart text-[250px] text-pink-500"></i>
+                </div>
+
+                <div class="relative z-10 space-y-4">
+                    <div class="flex items-center gap-2 text-rose-400 font-bold text-md border-b border-pink-900/10 pb-3 mb-2">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span>حبيبتي وروحي "MY HOPE LIFE" ♥</span>
+                    </div>
+                    
+                    <p class="text-sm text-slate-200 leading-relaxed text-justify">
+                      بحبك الكلمه دى كل مابقولها بحس انها مش كفايه لوحدها تعبرلك عن احساسى ليكى بس يمكن انا مبعرقش اعبر كويس ف بكتفى بيها بحبك مش عشان انتى جميله ولا عشان انتى زى القمر مع انى كل مره بشوفك بقول ازاى البنوته دى عايشه معانا على الارض من جمالها بس انا بحبك انتى بحب روحك وقلبك بحب تفاصيلك اللى بلاقى نفسى مركز فيها وحافظها من غير مااعرف امتى وازاى بشوفك بقلبى مش بعينى ويمكن بشوف حاجات محدش شافها فيكى قبل كده ولا لاحظها حتى .
+                    </p>
+
+                    <p class="text-sm text-slate-200 leading-relaxed text-justify">
+                         مهما كتبت كلام مش هيوصف درجه حبى ليكى ولا هعرف اوصلك احساسى انتى مش مجرد بنت دخلت حياتى لا انتى الوحيده اللى قلبى دق ليكى معرفش انتى عامله فيا ايه والله ولا ازاى بقيت كده بس اللى اعرفه انك مش زى اى حد فحياتى
+                          مكنتش متوقع انى يوم مااحب هبقى عامل كده ولا كنت اعرف ان فيه شخصيه تانيه عايشه جوايامطلعتش غير ليكى وبس حد بيحاول بكل الطرق عشان يوصل ليكى ولقلبك عشان بس بيحبك وعايزك مبسوطه وفرحانه دايما 
+                        اينعم انتى ردودك ساعات بتبقى مستفزه وببقا عايز امسكك اديكى بالبوكس على دماغك بس بحبك برضه.
+                    </p>
+
+                    <p class="text-sm text-slate-200 leading-relaxed text-justify">
+                        أتمنى إن حكايتنا تفضل منورة ومكتوبة بالذهب للأبد، ونكبر مع بعض ونحقق كل أحلامنا سوا خطوة بخطوة ومنفارقش بعض أبداً يا أجمل وأغلى ما في الوجود.
+                    </p>
+
+                    <div class="pt-4 border-t border-pink-900/10 flex flex-col items-end">
+                        <span class="text-xs text-pink-400 font-bold">من اللذى لم ترى روحه قلبا مثل قلبك  </span>
+                        <span class="text-lg font-black text-white fancy-title mt-1">ADHAM ♥</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Heart Button Action -->
+            <div class="text-center pt-2">
+                <button onclick="triggerLoveShower()" class="px-8 py-3.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold rounded-full shadow-lg shadow-pink-500/20 inline-flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95">
+                    <i class="fa-solid fa-heart animate-beat"></i>
+                    <span>اضغطي هنا لإرسال حبي لكي</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- NAVIGATION TAB BAR (BOTTOM) -->
+        <nav class="fixed bottom-4 left-4 right-4 max-w-md mx-auto h-16 rounded-2xl glass-card border border-white/10 shadow-2xl z-40 flex items-center justify-around px-2">
+            
+            <button onclick="switchTab('home')" id="tab-home" class="tab-btn flex flex-col items-center justify-center flex-1 h-full rounded-xl text-pink-400 transition-all duration-300">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[9px] mt-1 font-bold">البداية</span>
+            </button>
+
+            <button onclick="switchTab('promises')" id="tab-promises" class="tab-btn flex flex-col items-center justify-center flex-1 h-full rounded-xl text-slate-400 hover:text-pink-300 transition-all duration-300">
+                <i class="fa-solid fa-handshake-simple text-lg"></i>
+                <span class="text-[9px] mt-1 font-bold">وعودي</span>
+            </button>
+
+            <button onclick="switchTab('messages')" id="tab-messages" class="tab-btn flex flex-col items-center justify-center flex-1 h-full rounded-xl text-slate-400 hover:text-pink-300 transition-all duration-300">
+                <i class="fa-solid fa-envelope-open-text text-lg"></i>
+                <span class="text-[9px] mt-1 font-bold">رسايل</span>
+            </button>
+
+            <button onclick="switchTab('gallery')" id="tab-gallery" class="tab-btn flex flex-col items-center justify-center flex-1 h-full rounded-xl text-slate-400 hover:text-pink-300 transition-all duration-300">
+                <i class="fa-solid fa-images text-lg"></i>
+                <span class="text-[9px] mt-1 font-bold">صورنا</span>
+            </button>
+
+            <button onclick="switchTab('letter')" id="tab-letter" class="tab-btn flex flex-col items-center justify-center flex-1 h-full rounded-xl text-slate-400 hover:text-pink-300 transition-all duration-300">
+                <i class="fa-solid fa-pen-nib text-lg"></i>
+                <span class="text-[9px] mt-1 font-bold">الرسالة</span>
+            </button>
+
+        </nav>
+
+    </div>
+
+    <!-- SCRIPT FOR STATE & CORE LOGIC -->
+    <script>
+        // Start date of the relationship (20 Septemper 2025)
+        const startDate = new Date('2025-09-20T00:00:00');
+        let musicPlaying = false;
+        const bgMusic = document.getElementById('bg-music');
+
+        // Initial launch logic
+        function openGift() {
+            // Hide intro screen
+            const intro = document.getElementById('intro-screen');
+            intro.classList.add('translate-y-[-100%]', 'opacity-0');
+            setTimeout(() => {
+                intro.style.display = 'none';
+                
+                // Show Main Application
+                const app = document.getElementById('main-app');
+                app.classList.remove('hidden');
+                setTimeout(() => {
+                    app.classList.add('opacity-100');
+                    // Try auto playing music (browsers might block, the button is fallback)
+                    startMusic();
+                    // Launch heart rain
+                    triggerLoveShower();
+                }, 50);
+            }, 1000);
+        }
+
+        // Live Counter logic
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - startDate;
+
+            // Calculate standard units
+            const seconds = Math.floor((difference / 1000) % 60);
+            const minutes = Math.floor((difference / 1000 / 60) % 60);
+            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+            
+            // Accurate Year & Month calculation
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+
+            if (days < 0) {
+                months--;
+                // Get days in previous month
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // Write values to elements
+            document.getElementById('years-count').innerText = years;
+            document.getElementById('months-count').innerText = months;
+            document.getElementById('days-count').innerText = days;
+            document.getElementById('hours-count').innerText = hours;
+            document.getElementById('minutes-count').innerText = minutes;
+            document.getElementById('seconds-count').innerText = seconds;
+        }
+
+        // Run Counter every second
+        setInterval(updateCounter, 1000);
+        updateCounter(); // Call immediately
+
+        // Tab Navigation
+        function switchTab(tabName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.app-page');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // Show selected page
+            document.getElementById(`page-${tabName}`).classList.remove('hidden');
+
+            // Reset tab button colors
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-pink-400');
+                btn.classList.add('text-slate-400');
+            });
+
+            // Set active button
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('text-pink-400');
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Music Controls
+        function startMusic() {
+            bgMusic.play().then(() => {
+                musicPlaying = true;
+                updateMusicButtonState();
+            }).catch(() => {
+                // Autoplay blocked - will wait for user interaction
+                musicPlaying = false;
+                updateMusicButtonState();
+            });
+        }
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicPlaying = true;
+            }
+            updateMusicButtonState();
+        }
+
+        function updateMusicButtonState() {
+            const icon = document.getElementById('music-icon');
+            const btn = document.getElementById('music-btn');
+            if (musicPlaying) {
+                icon.className = 'fa-solid fa-heart animate-beat text-lg text-pink-500';
+                btn.classList.add('border-pink-500');
+            } else {
+                icon.className = 'fa-solid fa-heart-crack text-lg text-slate-400';
+                btn.classList.remove('border-pink-500');
+            }
+        }
+
+        // Reveal Secret Cards
+        function revealCard(element) {
+            const hiddenContent = element.querySelector('.hidden-content');
+            const statusLabel = element.querySelector('.reveal-status');
+            
+            if (hiddenContent.classList.contains('hidden-content-open')) {
+                // Close
+                hiddenContent.style.maxHeight = '0px';
+                hiddenContent.style.opacity = '0';
+                setTimeout(() => hiddenContent.classList.add('hidden'), 500);
+                hiddenContent.classList.remove('hidden-content-open');
+                statusLabel.innerText = 'اضغطي للفتح';
+                statusLabel.className = 'text-xs text-pink-400 font-bold px-2 py-1 rounded-lg bg-pink-500/10 reveal-status';
+            } else {
+                // Open
+                hiddenContent.classList.remove('hidden');
+                setTimeout(() => {
+                    hiddenContent.style.maxHeight = '300px';
+                    hiddenContent.style.opacity = '1';
+                }, 10);
+                hiddenContent.classList.add('hidden-content-open');
+                statusLabel.innerText = 'تمت القراءة ♥';
+                statusLabel.className = 'text-xs text-emerald-400 font-bold px-2 py-1 rounded-lg bg-emerald-500/10 reveal-status';
+            }
+        }
+
+        // Create Falling Hearts Particles
+        function createHeartParticle() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle', 'fa-solid', 'fa-heart');
+            
+            // Random horizontal positioning
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Random size
+            const size = (Math.random() * 1.5) + 0.5; // between 0.5rem and 2rem
+            heart.style.fontSize = size + 'rem';
+            // Random animation speed
+            const duration = (Math.random() * 5) + 5; // between 5s and 10s
+            heart.style.animationDuration = duration + 's';
+            // Random opacity
+            heart.style.opacity = (Math.random() * 0.4) + 0.2;
+            
+            container.appendChild(heart);
+
+            // Remove heart after animation ends
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Auto spawn background hearts slowly
+        setInterval(createHeartParticle, 600);
+
+        // Shower of hearts action
+        function triggerLoveShower() {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(createHeartParticle, i * 150);
+            }
+        }
+    </script>
+</body>
+</html>
+
+
